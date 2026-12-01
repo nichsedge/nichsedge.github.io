@@ -9,15 +9,6 @@
     "details_id": "Transfer ShopeePay, GoPay, dan OVO"
   },
   {
-    "id": "mandiri",
-    "name": "Bank Mandiri",
-    "category": "Bank Node",
-    "number": "1320025922254",
-    "recipient": "MUHAMMAD ICHSANUL AM",
-    "details": "Bank Mandiri transfer protocol",
-    "details_id": "Protokol transfer Bank Mandiri"
-  },
-  {
     "id": "bni",
     "name": "Bank Negara Indonesia (BNI)",
     "category": "Bank Node",
@@ -52,15 +43,6 @@
     "recipient": "MUHAMMAD ICHSANUL AMAL",
     "details": "Jago Syariah digital bank transfer",
     "details_id": "Transfer bank digital Jago Syariah"
-  },
-  {
-    "id": "superbank",
-    "name": "Superbank",
-    "category": "Digital Bank Node",
-    "number": "000032429250",
-    "recipient": "MUHAMMAD ICHSANUL AMAL",
-    "details": "Superbank digital bank transfer",
-    "details_id": "Transfer bank digital Superbank"
   },
   {
     "id": "cimb",

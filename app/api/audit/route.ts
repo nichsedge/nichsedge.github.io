@@ -1,4 +1,4 @@
-import { GoogleGenAI, ThinkingLevel } from "@google/genai";
+import { GoogleGenAI } from "@google/genai";
 import { NextRequest, NextResponse } from "next/server";
 import { getFallbackAuditReport } from "@/lib/ai-fallback";
 
@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
       contents: `Profile Data: ${JSON.stringify(profileData ?? {})}`,
       config: {
         systemInstruction: AUDIT_SYSTEM_INSTRUCTION,
-        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        thinkingConfig: { thinkingBudget: 1024 },
       },
     });
 

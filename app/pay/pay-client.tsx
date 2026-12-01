@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import { Copy, Check, Server, Terminal, Cpu, AlertCircle, Search, X } from 'lucide-react';
 
@@ -20,137 +21,53 @@ interface PayNode {
   details_id: string;
 }
 
-// Logo Components
-const ShopeePayLogo = () => (
-  <svg viewBox="0 0 100 100" className="w-8 h-8 rounded-sm select-none shrink-0" fill="currentColor">
-    <rect width="100" height="100" rx="20" fill="#EE4D2D" />
-    <path d="M50 25c-8 0-11 5-11 11v4h22v-4c0-6-3-11-11-11zm-8 15v-4c0-4 2-8 8-8s8 4 8 8v4h2z" fill="none" stroke="white" strokeWidth="4" />
-    <path d="M28 40h44l-4 38H32z" fill="white" />
-    <path d="M46 51c-2 0-3 1-3 2v1c0 1 1 1 3 2l3 1c4 1 5 3 5 6v1c0 3-2 5-6 5s-6-2-6-5h4c0 1 1 2 2 2s2-1 2-2v-1c0-1-1-1-3-2l-3-1c-4-1-5-3-5-6v-1c0-3 2-5 6-5s6 2 6 5h-4c0-1-1-2-2-2z" fill="#EE4D2D" />
-  </svg>
-);
+interface LogoAsset {
+  src: string;
+  alt: string;
+}
 
-const GoPayLogo = () => (
-  <svg viewBox="0 0 100 100" className="w-8 h-8 rounded-sm select-none shrink-0" fill="currentColor">
-    <rect width="100" height="100" rx="20" fill="#00AED6" />
-    <circle cx="50" cy="50" r="22" fill="none" stroke="white" strokeWidth="8" />
-    <circle cx="50" cy="50" r="10" fill="white" />
-  </svg>
-);
-
-const OvoLogo = () => (
-  <svg viewBox="0 0 100 100" className="w-8 h-8 rounded-sm select-none shrink-0" fill="currentColor">
-    <rect width="100" height="100" rx="20" fill="#4C2A86" />
-    <path d="M50 25c-13.8 0-25 11.2-25 25s11.2 25 25 25 25-11.2 25-25-11.2-25-25-25zm0 8c9.4 0 17 7.6 17 17s-7.6 17-17 17-17-7.6-17-17 7.6-17 17-17z" fill="white" />
-    <circle cx="50" cy="50" r="9" fill="#15C29E" />
-  </svg>
-);
-
-const MandiriLogo = () => (
-  <svg viewBox="0 0 120 100" className="w-12 h-10 rounded-sm select-none shrink-0" fill="currentColor">
-    <rect width="120" height="100" rx="20" fill="#003B7A" />
-    <path d="M25 45c10-8 25-5 35 3s15 15 25 8c2-2 4-5 5-8H25v7z" fill="#F2A900" />
-    <path d="M25 35c15-10 35-5 45 5s10 15 20 10c0-5 0-10-5-15H25v5z" fill="#1CACE4" />
-    <path d="M45 60h4v15h-4zm8 0h4v15h-4zm8 0h4v15h-4zm12-5v5H41v-5l20-8z" fill="white" />
-  </svg>
-);
-
-const BniLogo = () => (
-  <svg viewBox="0 0 100 100" className="w-10 h-10 rounded-sm select-none shrink-0" fill="none">
-    <rect width="100" height="100" rx="20" fill="#005A6F" />
-    <circle cx="50" cy="50" r="24" fill="#E05B13" />
-    <path d="M42 35h5v30h-5zm11 0h4l6 18V35h5v30h-4l-6-18v18h-5z" fill="white" />
-  </svg>
-);
-
-const AladinLogo = () => (
-  <svg viewBox="0 0 100 100" className="w-10 h-10 rounded-sm select-none shrink-0" fill="none">
-    <rect width="100" height="100" rx="20" fill="#581B8C" />
-    <path d="M30 50c0-11 9-20 20-20s20 9 20 20-9 20-20 20-20-9-20-20z" fill="none" stroke="white" strokeWidth="6" />
-    <path d="M50 38c-6.6 0-12 5.4-12 12s5.4 12 12 12 12-5.4 12-12-5.4-12-12-12z" fill="#00C07F" />
-  </svg>
-);
-
-const KromLogo = () => (
-  <svg viewBox="0 0 100 100" className="w-10 h-10 rounded-sm select-none shrink-0" fill="none">
-    <rect width="100" height="100" rx="20" fill="#3D0066" />
-    <path d="M30 25h12v20l18-20h15L56 47l22 28H62L42 52v23H30z" fill="white" />
-  </svg>
-);
-
-const JagoLogo = () => (
-  <svg viewBox="0 0 100 100" className="w-10 h-10 rounded-sm select-none shrink-0" fill="none">
-    <rect width="100" height="100" rx="20" fill="#1F5A4E" />
-    <circle cx="50" cy="50" r="22" fill="#F8A51D" />
-    <path d="M50 35v30M35 50h30" stroke="white" strokeWidth="6" strokeLinecap="round" />
-  </svg>
-);
-
-const SuperbankLogo = () => (
-  <svg viewBox="0 0 100 100" className="w-10 h-10 rounded-sm select-none shrink-0" fill="none">
-    <rect width="100" height="100" rx="20" fill="#FFE500" />
-    <path d="M30 35c0-5 4-9 9-9h22c5 0 9 4 9 9v6c0 5-4 9-9 9H39c-5 0-9 4-9 9v6c0 5 4 9 9 9h22c5 0 9-4 9-9" stroke="black" strokeWidth="10" strokeLinecap="round" />
-  </svg>
-);
-
-const CimbLogo = () => (
-  <svg viewBox="0 0 100 100" className="w-10 h-10 rounded-sm select-none shrink-0" fill="none">
-    <rect width="100" height="100" rx="20" fill="#7D0000" />
-    <path d="M25 35h50v8H25zm0 14h36v8H25zm0 14h50v8H25z" fill="#ED1C24" />
-    <path d="M28 35l22 36h-8L20 35z" fill="white" />
-  </svg>
-);
-
-const EvmLogo = () => (
-  <svg viewBox="0 0 100 100" className="w-10 h-10 rounded-sm select-none shrink-0" fill="none">
-    <rect width="100" height="100" rx="20" fill="#1C1E24" />
-    <path d="M50 18L26 50l24 14 24-14L50 18z" fill="#627EEA" />
-    <path d="M50 18v46l24-14L50 18z" fill="#455BC7" />
-    <path d="M50 67L26 53l24 33 24-33-24 14z" fill="#627EEA" />
-    <path d="M50 67v33l24-33-24-14z" fill="#455BC7" />
-  </svg>
-);
-
-const PaypalLogo = () => (
-  <svg viewBox="0 0 100 100" className="w-10 h-10 rounded-sm select-none shrink-0" fill="none">
-    <rect width="100" height="100" rx="20" fill="#003087" />
-    <path d="M36 26h22c8 0 14 5 13 13-1 8-7 13-15 13H43l-4 22H27l11-48h-2z" fill="#0079C1" />
-    <path d="M44 38h16c6 0 11 4 10 10-1 7-6 11-13 11H47l-3 15H33l7-36h4z" fill="#00457C" opacity="0.6" />
-    <path d="M41 44h15c5 0 9 3 9 8-1 6-5 9-11 9H44l-3 15H33l6-32h2z" fill="#0079C1" />
-  </svg>
-);
+const PAY_LOGOS: Record<string, LogoAsset[]> = {
+  ewallets: [
+    { src: '/media/pay/shopeepay.png', alt: 'ShopeePay' },
+    { src: '/media/pay/gopay.svg', alt: 'GoPay' },
+    { src: '/media/pay/ovo.svg', alt: 'OVO' },
+  ],
+  bni: [{ src: '/media/pay/bni.svg', alt: 'Bank Negara Indonesia (BNI)' }],
+  aladin: [{ src: '/media/pay/aladin.png', alt: 'Bank Aladin Syariah' }],
+  krom: [{ src: '/media/pay/krom.png', alt: 'Krom Bank' }],
+  jago: [{ src: '/media/pay/jago.svg', alt: 'Bank Jago Syariah' }],
+  cimb: [{ src: '/media/pay/cimb.svg', alt: 'Bank CIMB Niaga' }],
+  evm: [
+    { src: '/media/pay/ethereum.svg', alt: 'Ethereum' },
+    { src: '/media/pay/arbitrum.svg', alt: 'Arbitrum' },
+    { src: '/media/pay/polygon.svg', alt: 'Polygon' },
+  ],
+  paypal: [{ src: '/media/pay/paypal.svg', alt: 'PayPal' }],
+};
 
 const renderLogos = (id: string) => {
-  switch (id) {
-    case 'ewallets':
-      return (
-        <div className="flex gap-2 items-center">
-          <ShopeePayLogo />
-          <GoPayLogo />
-          <OvoLogo />
+  const logos = PAY_LOGOS[id];
+  if (!logos?.length) return null;
+
+  return (
+    <div className="flex flex-wrap gap-1.5 items-center justify-end">
+      {logos.map((logo) => (
+        <div
+          key={logo.src}
+          className="h-8 px-2 py-1 rounded-sm bg-white/95 border border-white/10 flex items-center justify-center shrink-0 shadow-xs"
+        >
+          <Image
+            src={logo.src}
+            alt={logo.alt}
+            width={96}
+            height={24}
+            unoptimized
+            className="h-5 w-auto max-w-[96px] object-contain select-none"
+          />
         </div>
-      );
-    case 'mandiri':
-      return <MandiriLogo />;
-    case 'bni':
-      return <BniLogo />;
-    case 'aladin':
-      return <AladinLogo />;
-    case 'krom':
-      return <KromLogo />;
-    case 'jago':
-      return <JagoLogo />;
-    case 'superbank':
-      return <SuperbankLogo />;
-    case 'cimb':
-      return <CimbLogo />;
-    case 'evm':
-      return <EvmLogo />;
-    case 'paypal':
-      return <PaypalLogo />;
-    default:
-      return null;
-  }
+      ))}
+    </div>
+  );
 };
 
 export default function PayClient({ locale = 'en' }: { locale?: 'en' | 'id' }) {

@@ -1,4 +1,4 @@
-import { GoogleGenAI, ThinkingLevel } from "@google/genai";
+import { GoogleGenAI } from "@google/genai";
 import { NextRequest, NextResponse } from "next/server";
 import { getFallbackGhostResponse } from "@/lib/ai-fallback";
 
@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
       contents: query.slice(0, 1500),
       config: {
         systemInstruction: COMPACT_SYSTEM_INSTRUCTION,
-        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        thinkingConfig: { thinkingBudget: 1024 },
       },
     });
 
